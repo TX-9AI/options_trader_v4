@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.84
+# BACKLOG.md — v4.85
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.85 — 2026-11-29 — r588 — THE SATURDAY BRIEF 2026-11-28's SUNDAY WORK LIST R1-R5 (dtp).** The operator, 2026-11-28: "The Sunday work list & briefing recommendations are a yes" (REC-20261128-20). R1 tools/daily_recap.py v1.9: LEAD_STUDY_RX accepts a dotted queue id, so L-20's WS.14_20261123 resolves (check_daily_recap v1.11 R37). R2 warehouse_coverage.py v1.13: the S3 LIST found 0 derived_plan_check / derived_strategy_note objects for 11-27 and 11-28 while derived_plan_tick landed, so nothing was written on the half day (no setup asked, OTV5 r145); EVERY_FULL_DAY reads a half day HALF_DAY, and the six undeclared streams are declared (NEW tests/check_warehouse_coverage.py W1-W6). R3 tests/check_claude_boot.py v1.2: B2 on its own fake tmux session, B2b the empty control. R4 docs/SATURDAY_BRIEF.md v3.5 + tools/saturday_brief.prompt: QQQ cash Mon 2026-11-30; NVDA, AMD, META retired on the watch list (check_saturday_brief v2.8 S49). R5 excursion_report.py v4.0 --warehouse: the local warehouse bundle, else rebuilt from S3 (NEW tests/check_excursion_s3.py X1-X6). Report and docs only: no OTV5 or trading code, no config, no unit change.
 
 **v4.84 — 2026-11-27 — r587 — A CUT OPTION-CANDLES RUN READS "PARTIAL - RESUMES", NOT "DID NOT RUN" (dtp).** The SPX capture rerun 2026-11-26 (REC-20261126-3; the operator: "Yes"): option-candles on the SPX box needs ~45-55 min when it carries a backlog, eod_conductor_v2 STEP 4 stops the box by 16:40 ET (runs of 1133 s / 1334 s cut on 11-24 / 11-25), and the run manifest was written only at the end, so morning_check read a cut run as "did not run". dtp: CAP.12 (the OTV5 row; the box half is OTV5 r164, capture_all v5.10: the manifest started / partial after every chunk / complete under one key per run, and the state file resumes a cut series at the contracts still owed). tools/morning_check.py v1.5: the 09:50 run reads the newest manifest of last night's; partial or started is a note ("partial - resumes at the next close", with the chunks, the contract-series owed and the oldest day owed) and "partial d/p" in the line, not red; a partial still owing a day 9 or more days old is RED (OTV5 asks a day for 12 days); a manifest from before OTV5 r164 reads complete; one that cannot be read still counts; no manifest stays RED. The conductor is unchanged. Gate tests/check_morning_check.py v1.3 M16. Report only: no trading code, no config knob, no unit change, no fleet update.
 
