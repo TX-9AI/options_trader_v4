@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.85
+# BACKLOG.md — v4.86
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.86 — 2026-11-29 — r589 — THE CASH-CRITICAL BOX PAGES ARE CRITICAL ON CONTROL AND SENT NOW (dtp).** Before QQQ's first cash session (Mon 2026-11-30): OTV5 r165's "BOOKING FAILED AFTER A LIVE FILL" (main.py), the order guard's "ORDER GUARD [..] .. still unresolved after" (execution/order_guard.py) and "UNRECORDED POSITION at the broker" (main.py) reached control as MSG (grouped, P1) and an adoption as ADP (P2). alert_triage.py v1.1 matches the three phrases word for word and reads an ADP CRITICAL unless the record says its box is paper (no field: CRITICAL); alert_router.py v0.4.1 sends a triage "now" at P0, never grouped, and carries the same phrases. Gate tests/check_alert_triage.py v1.1 T15-T17. Control only: no OTV5 or trading code, no config, no unit change; restart dtp-alert-router after the land.
 
 **v4.85 — 2026-11-29 — r588 — THE SATURDAY BRIEF 2026-11-28's SUNDAY WORK LIST R1-R5 (dtp).** The operator, 2026-11-28: "The Sunday work list & briefing recommendations are a yes" (REC-20261128-20). R1 tools/daily_recap.py v1.9: LEAD_STUDY_RX accepts a dotted queue id, so L-20's WS.14_20261123 resolves (check_daily_recap v1.11 R37). R2 warehouse_coverage.py v1.13: the S3 LIST found 0 derived_plan_check / derived_strategy_note objects for 11-27 and 11-28 while derived_plan_tick landed, so nothing was written on the half day (no setup asked, OTV5 r145); EVERY_FULL_DAY reads a half day HALF_DAY, and the six undeclared streams are declared (NEW tests/check_warehouse_coverage.py W1-W6). R3 tests/check_claude_boot.py v1.2: B2 on its own fake tmux session, B2b the empty control. R4 docs/SATURDAY_BRIEF.md v3.5 + tools/saturday_brief.prompt: QQQ cash Mon 2026-11-30; NVDA, AMD, META retired on the watch list (check_saturday_brief v2.8 S49). R5 excursion_report.py v4.0 --warehouse: the local warehouse bundle, else rebuilt from S3 (NEW tests/check_excursion_s3.py X1-X6). Report and docs only: no OTV5 or trading code, no config, no unit change.
 
