@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.86
+# BACKLOG.md — v4.87
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.87 — 2026-11-30 — r590 — CONTROL'S UNATTENDED CLAUDE JOBS USE THE LONG-LIVED OAUTH TOKEN (dtp).** The claude.ai sign-in on control expires 2026-12-03..12-06; the operator stored a one-year `claude setup-token` token in SSM SecureString /otv/control/claude_oauth_token (us-east-2) and granted control's role read on 2026-11-30. NEW tools/claude_auth.sh v1.0: the token is fetched at run time and passed as CLAUDE_CODE_OAUTH_TOKEN to the claude child only (never written anywhere); a failed fetch logs "token fetch failed, using stored login" and the job runs as before. saturday_brief.sh v2.4 (brief, --smoke, --canary), daily_recap.sh v1.5 and nightly_review.sh v1.2 start claude through it; the canary's ledger line reads "CANARY pass auth=oauth_token|stored_login". Gates: tests/check_claude_auth.py C1-C7, check_saturday_brief S50-S51, check_nightly_review N19-N20, check_daily_recap R38-R39. Control only: no OTV5 or trading code, no unit or crontab change.
 
 **v4.86 — 2026-11-29 — r589 — THE CASH-CRITICAL BOX PAGES ARE CRITICAL ON CONTROL AND SENT NOW (dtp).** Before QQQ's first cash session (Mon 2026-11-30): OTV5 r165's "BOOKING FAILED AFTER A LIVE FILL" (main.py), the order guard's "ORDER GUARD [..] .. still unresolved after" (execution/order_guard.py) and "UNRECORDED POSITION at the broker" (main.py) reached control as MSG (grouped, P1) and an adoption as ADP (P2). alert_triage.py v1.1 matches the three phrases word for word and reads an ADP CRITICAL unless the record says its box is paper (no field: CRITICAL); alert_router.py v0.4.1 sends a triage "now" at P0, never grouped, and carries the same phrases. Gate tests/check_alert_triage.py v1.1 T15-T17. Control only: no OTV5 or trading code, no config, no unit change; restart dtp-alert-router after the land.
 
