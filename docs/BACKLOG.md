@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.87
+# BACKLOG.md — v4.88
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.88 — 2026-12-01 — r591 — THE FULL-DAY BOT JOURNAL AND THE FEED AROUND A BLIND COME TO CONTROL; A TRADE IS BOOKED BY ITS ENTRY-TIME MODE (dtp).** The operator, 2026-11-30: "Yes to all" (REC-20261130-6, REC-20261130-4, the cash-readiness row of 2026-11-30). eod_conductor_v2 v2.22: after the ERROR/restart extract, the same daemon thread copies each box's `journalctl -u optionsbot` for the ET day (redacted, gzipped, capped at 8 MiB, base64 over ssh, nothing written on the box) to ~/reviews/daily_brief/botlogs/<day>/<SYM>.journal.gz with a journal_manifest.tsv; the candle-feed journal 300 s either side of every BLIND alert / RESTART_FEED action (control's triage inbox) and "BOT IS BLIND" journal line to <SYM>.feed.log; a missed trading day of the last 21 is backfilled (5 a night); files older than 90 days are pruned; under 1 GiB free the copy is skipped; retired boxes are never asked. Box journald is capped at 200M (about three weeks). tools/review_kit.py v1.9: box_modes gives the session's mode plus a timeline of the day's Service mode lines, and split() books each paper row by the line in force at its entry, so a box restarted LIVE after the close (NFLX, UNH, CVX on 11-30) is not a cash box that day: CVX's +$24.00 paper trade is headline again and their cash start is 12-01. Gates: tests/check_conductor_journal.py J1-J10, check_as_cash v1.5 A12-A13. Control only: no OTV5 or trading code, no unit change.
 
 **v4.87 — 2026-11-30 — r590 — CONTROL'S UNATTENDED CLAUDE JOBS USE THE LONG-LIVED OAUTH TOKEN (dtp).** The claude.ai sign-in on control expires 2026-12-03..12-06; the operator stored a one-year `claude setup-token` token in SSM SecureString /otv/control/claude_oauth_token (us-east-2) and granted control's role read on 2026-11-30. NEW tools/claude_auth.sh v1.0: the token is fetched at run time and passed as CLAUDE_CODE_OAUTH_TOKEN to the claude child only (never written anywhere); a failed fetch logs "token fetch failed, using stored login" and the job runs as before. saturday_brief.sh v2.4 (brief, --smoke, --canary), daily_recap.sh v1.5 and nightly_review.sh v1.2 start claude through it; the canary's ledger line reads "CANARY pass auth=oauth_token|stored_login". Gates: tests/check_claude_auth.py C1-C7, check_saturday_brief S50-S51, check_nightly_review N19-N20, check_daily_recap R38-R39. Control only: no OTV5 or trading code, no unit or crontab change.
 
