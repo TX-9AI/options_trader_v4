@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.98
+# BACKLOG.md — v4.99
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.99 — 2026-12-05 — r601 — THE DAILY SCOREBOARD: WIN RATE, ENTRY, GIVEBACK (dtp SCORE.1).** The operator, 2026-12-04: "we need a higher win rate, better entries & less giveback" (highest priority) and "Yes" to a nightly scoreboard. NEW dtp tools/scoreboard.py v1.0 scores every closed Runaway and PARK trade with CAPTURE_DECOMP_20261204's definitions (win = pnl > 0; entry score from the leg origin and from the ORB break to the session extreme before 15:45; entries within 0.05 W of the running extreme; giveback C = share of the full move left after the exit, capture B, exit score XS = (exit - entry)/(END - entry)), as cash would have traded, from the warehouse trades and 1m candles (closed bars only); ~/reviews/scoreboard_trades.csv (per trade) and ~/reviews/scoreboard.csv (per box-day-strategy + FLEET), upserted. The table (per strategy: today, since 12-07, baselines 48% paper / 2-of-15 live win, entry 0.39 / 0.62, C 54%, B 2%, XS 0.03; then per box) leads the nightly review (prompt v1.12 step 6) and page one of the daily recap PDF (daily_brief v1.10). Added before the land: trend vs chop days (L-49's frozen session efficiency ratio, threshold 0.151) with win rate, P&L, giveback and capture per type, and R multiples (R = the box's risk=$ line; average R, average winner R against the operator's 1.0 R target, average loser R, payoff; live 11-30..12-04 baseline winners +0.28R, losers -0.22R); daily_brief books an open trade at 0.0 (REC-20261204-8). Gate tests/check_scoreboard.py SB1-SB14 (all 180 study trades reproduce rows_q.json exactly).
 
 **v4.98 — 2026-12-05 — r602 — CONTROL KNOWS THE FOUR PREDICT-LOG STREAMS OTV5 r179 PUSHES (dtp LOG.4).** REC-20261204-1; the operator, 2026-12-04: "Yes. We absolutely have to leverage our predictive compute edge." OTV5 r179 LOG.4 logs the candle feed's flush lattice and forming 1m row (flush_series, forming_bar_series) and every main-loop tick and chain_marks read (tick_series, marks_read_series) and ships them by push_series. dtp: warehouse_cache PUSH_DAY_FILED (+4; F1 of tests/check_forward_scan_series.py diffs it against OTV5's s3_push), warehouse_coverage (+4 EVERY / batch), tools/warehouse_map (+4 MEANING); NEW tests/check_predict_streams.py C1-C4, red on r593 at C1 C2 C3. Lands after OTV5 r179.
 
