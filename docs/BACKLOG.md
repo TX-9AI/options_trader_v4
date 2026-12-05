@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.92
+# BACKLOG.md — v4.93
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.93 — 2026-12-05 — r596 — CONTROL'S MUST-NOT-MISS ROUTINES RUN ON SYSTEMD TIMERS, AND AN OUTSIDE HEARTBEAT WATCHES CONTROL (dtp).** The operator, 2026-12-01: "Then we need to harden your persistence as well"; "yours and dev-pro's approach should be similar, if not identical in principle"; on the heartbeat: "You convinced me", "No preference, go ahead" (REC-20261201-3, REC-20261201-4 item 2). The 09:27 live-box check, the nightly forward scoring (18:41 / 18:49), the cash-alert watcher and the hourly stall check were session-only crons in the interactive Claude session and died with it. NEW tools/control_watch.py v1.0: live-check (09:27, read-only, one critical push on a problem), router-watch (every 2 min in RTH; the router itself alive and delivering - r592 already escalates and investigates criticals), stall (hourly: long lock holders, failed dtp units, planned.tsv overruns), heartbeat (every 5 min in RTH: one HTTPS GET to the Healthchecks.io URL in SSM /otv/control/healthcheck_ping_url only while the router is healthy and every LIVE box acked within 5 min; AccessDenied / missing -> skipped quietly, one line a day; the URL never logged). NEW tools/forward_scoring.py v1.0: the 11 sealed scorers word for word, one at a time, one retry for missing inputs, leads.tsv notes by one headless read-only claude read. pager v0.2.1 / alert_router v0.5.1: health.json "acked" per box. Six system timers via NEW tools/install_control_watch.sh (sudo, once). Gates NEW check_control_watch W1-W10, NEW check_forward_scoring F1-F7. Control only; restart dtp-alert-router after the land (out of RTH); the interactive session then drops its session crons for these jobs.
 
 **v4.92 — 2026-11-28 — r595 — NYSE TRADES THE FRIDAY BEFORE A SATURDAY NEW YEAR'S DAY (dtp).** OTVpro U02 F-CAL-1, confirmed CTL-0006. NYSE Rule 7.2's year-end exception; NYSE 2028: "Because the holiday falls on Saturday, January 1, 2028, no New Year's Day holiday is observed." dtp market_calendar.py v0.5.1 drops 2027-12-31, 2032-12-31, 2038-12-31, 2049-12-31 (246 closures); orchestrator's 09:15 wake gate (is_trading_day) now wakes the fleet on those Fridays. tools/check_market_calendar.py v1.4: the NYD rule, NEW D6 (XNYS, every weekday 2026-2050). OTV5 r170 is the fleet half and lands first (D5 reads ~/OTV5). The frozen otv4 utils/market_calendar.py copy is left as it is (nothing runs it).
 
