@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.96
+# BACKLOG.md — v4.97
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.97 — 2026-12-05 — r603 — THE ALERT ROUTER FOLLOWS A BOX FROM ITS START, SO THE 09:15 BOOT PAGES GO VIA CONTROL (dtp FOLLOW.1).** REC-20261125-7 (operator 2026-11-25 "Concur on the recommendations. Yes."). The wake starts the boxes at 09:15:0x and each bot pages UP 17-35 s later; its control_ack file was yesterday's, so the page went via=direct, and the pager only found the boxes at its next 300 s rescan (12-04 09:19:25; 11-25 09:20:10 with 42 UP + 28 DN direct). pager v0.3.0: a START row in the power ledger (ec2ops.start writes it before asking EC2) rescans at once and every 2 s for 180 s; pending boxes are followed; a stream that has never come up retries every 1 s with a 3 s connect timeout for 300 s, so the first ack lands as sshd opens, before the bot's UP; ack_first per box is logged and goes to health.json as first_acked (alert_router v0.5.4). Gates: check_pager v1.1 G15-G20, check_alert_router v1.5 A30, check_control_watch v1.2 W10. Control only; restart dtp-alert-router after the land. First live read: the next 09:15 wake - the router journal's "first ack at" per box before that box's UP, and the UP pages via=control in the spool.
 
 **v4.96 — 2026-12-05 — r599 — THE TAG IS THE ROSTER: EVERY TAGGED INSTANCE WAKES AND TRADES (dtp WAKE.1).** The operator, 2026-12-04: "No floor. No discretionary. Every tagged instance wakes & trades." (REC-20261204-5, approved ~10:30 ET.) instance_registry v0.4.0 saves each good tag discovery to data/last_tagged_fleet.json and roster() answers tag -> last known roster -> config.UNIVERSE (never a subset); orchestrator v0.9.0 wakes roster(), pages CRITICAL (morning_check.deliver) when it is not the live tag, starts the saved instance IDs if the name lookup also fails, wakes a tagged box outside UNIVERSE (warning), titles the page "morning wake: N of M tagged boxes" and counts a box with no HEAD as a parity gap ("8 of 9 confirmed", "no HEAD from: NFLX"); wake_and_bake and fleet_members follow the same rule. Deleted: selector.py, _load_selection, _push_brief_flags, config.ALWAYS_ON / MAX_DISCRETIONARY / the selection model setting, two stale root test copies. Gates: NEW tests/check_wake_roster.py W1-W13; check_fleet_discovery v1.2, check_no_brief_prior v1.1, check_orchestrator_doc v1.2, test_panel_mirror v1.5, test_audit_20260823 v1.1, check_const_parity v1.2, test_stream_coverage v1.5. Open elsewhere: market-brief tests/check_panel.py reads dtp selector.py by path (FATAL since dtp r535) - repoint in that repo.
 
