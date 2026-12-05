@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.97
+# BACKLOG.md — v4.98
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.98 — 2026-12-05 — r602 — CONTROL KNOWS THE FOUR PREDICT-LOG STREAMS OTV5 r179 PUSHES (dtp LOG.4).** REC-20261204-1; the operator, 2026-12-04: "Yes. We absolutely have to leverage our predictive compute edge." OTV5 r179 LOG.4 logs the candle feed's flush lattice and forming 1m row (flush_series, forming_bar_series) and every main-loop tick and chain_marks read (tick_series, marks_read_series) and ships them by push_series. dtp: warehouse_cache PUSH_DAY_FILED (+4; F1 of tests/check_forward_scan_series.py diffs it against OTV5's s3_push), warehouse_coverage (+4 EVERY / batch), tools/warehouse_map (+4 MEANING); NEW tests/check_predict_streams.py C1-C4, red on r593 at C1 C2 C3. Lands after OTV5 r179.
 
 **v4.97 — 2026-12-05 — r603 — THE ALERT ROUTER FOLLOWS A BOX FROM ITS START, SO THE 09:15 BOOT PAGES GO VIA CONTROL (dtp FOLLOW.1).** REC-20261125-7 (operator 2026-11-25 "Concur on the recommendations. Yes."). The wake starts the boxes at 09:15:0x and each bot pages UP 17-35 s later; its control_ack file was yesterday's, so the page went via=direct, and the pager only found the boxes at its next 300 s rescan (12-04 09:19:25; 11-25 09:20:10 with 42 UP + 28 DN direct). pager v0.3.0: a START row in the power ledger (ec2ops.start writes it before asking EC2) rescans at once and every 2 s for 180 s; pending boxes are followed; a stream that has never come up retries every 1 s with a 3 s connect timeout for 300 s, so the first ack lands as sshd opens, before the bot's UP; ack_first per box is logged and goes to health.json as first_acked (alert_router v0.5.4). Gates: check_pager v1.1 G15-G20, check_alert_router v1.5 A30, check_control_watch v1.2 W10. Control only; restart dtp-alert-router after the land. First live read: the next 09:15 wake - the router journal's "first ack at" per box before that box's UP, and the UP pages via=control in the spool.
 
