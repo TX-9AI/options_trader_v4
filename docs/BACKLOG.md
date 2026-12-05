@@ -1,4 +1,4 @@
-# BACKLOG.md — v4.91
+# BACKLOG.md — v4.92
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v4.92 — 2026-11-28 — r595 — NYSE TRADES THE FRIDAY BEFORE A SATURDAY NEW YEAR'S DAY (dtp).** OTVpro U02 F-CAL-1, confirmed CTL-0006. NYSE Rule 7.2's year-end exception; NYSE 2028: "Because the holiday falls on Saturday, January 1, 2028, no New Year's Day holiday is observed." dtp market_calendar.py v0.5.1 drops 2027-12-31, 2032-12-31, 2038-12-31, 2049-12-31 (246 closures); orchestrator's 09:15 wake gate (is_trading_day) now wakes the fleet on those Fridays. tools/check_market_calendar.py v1.4: the NYD rule, NEW D6 (XNYS, every weekday 2026-2050). OTV5 r170 is the fleet half and lands first (D5 reads ~/OTV5). The frozen otv4 utils/market_calendar.py copy is left as it is (nothing runs it).
 
 **v4.91 — 2026-11-28 — r594 — THE LANDER CAN NO LONGER REMOVE /tmp OR $HOME, REFUSES TO RUN FROM INSIDE A CHECKOUT, AND CLEARS GIT'S LOCAL ENVIRONMENT (dtp).** CTL-0004 on PRO-0004 (the operator, 2026-11-28: "I would agree, and I think if he identifies any other things that should be fixed here first, we should"). dtp tools/land.sh v1.21: the dead re-exec and /tmp/.land_running.sh deleted; a STAGE inside a git work tree refused; the cleanup removes only a verified staging directory, else "staging left at X"; `unset $(git rev-parse --local-env-vars)`. Gate tests/check_land_sh.py v1.16 RX1-RX10, red on v1.20. Mirrors OTV5 land.sh v5.6 (OTV5 r169). No trading code, config or unit change.
 
