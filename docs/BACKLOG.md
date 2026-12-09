@@ -1,4 +1,4 @@
-# BACKLOG.md — v5.01
+# BACKLOG.md — v5.02
 
 **The record that survives the thread.** A commit is the change; this is what
 the change was for, what is left, and what was ruled. WORKING_AGREEMENT §18
@@ -641,6 +641,8 @@ not rediscovered the expensive way.
 ---
 
 ## PART 4 — CHANGELOG
+
+**v5.02 — 2026-12-09 — r606 — THE SCOREBOARD SHOWS EVERY PAPER EXIT'S TIME TO FILL AND ORDER COUNT (dtp SCORE.2).** REC-20261207-4 (operator-approved). 12-07 UNH's paper close took 14 min 18 s from the exit decision to the fill and posted 229 sell orders (the journal shows 230 SELL posts: the 230th was voided by the strict-fill rule, the earlier order having been reached first). dtp tools/scoreboard.py v1.1 reads OTV5 r181's paper_orders (raw/paper_order, one object per row) for the paper trades' symbols on the day and gives each paper trade exit_secs (from the earlier of exit_submit_ts and the first exit post to exit_fill_ts; else the filled order's post + seconds_to_fill) and exit_orders (its exit rows); live trades are not measured here. scoreboard_trades.csv gains exit_secs / exit_orders / exit_src, scoreboard.csv gains n_exit_timed and the medians and p90s (nearest rank); a v1.0 CSV is widened in place on the first write (old rows blank in the new columns: re-run 12-07 and 12-08 to fill them). A new table, per box and FLEET, today and since 12-07 (paper trades timed, exit to fill median / p90, exit orders median / p90, the slowest exit), in the nightly review's scoreboard block and the daily recap (daily_brief v1.12). Gates: dtp tests/check_scoreboard.py v1.2 SB15 (born red on dtp 54508cb) and SB10, tests/check_daily_recap.py v1.15 R11, tests/check_no_trade_why.py v1.1 W13 (the daily_brief v1.12 pin). Read only on data. Control only: no OTV5 or trading code, no config knob, no unit change, no fleet update.
 
 **v5.01 — 2026-12-09 — r605 — THE ALERT ROUTER LOGS WHETHER A TELEGRAM RETRY DELIVERED (dtp SENDLOG.1).** REC-20261204-12 (operator-approved). A failed Telegram send left only "send failed (..); retry N" lines in the router log, so nobody could tell afterwards whether the message ever reached the operator. dtp alert_router v0.5.5: a message delivered after one or more failures logs "sent after N attempt(s) [box|id] (label): <text>"; the final failure (fatal, or past the 900 s delivery deadline) logs "NOT sent after N attempt(s) - DROPPED (why) [box|id] (label): <text>" (it replaces the old "DROPPED after" line); each "send failed" line carries the same [box|id]. A first-try success stays silent. Logging only: pacing, retry, backoff, drop and spool behaviour are unchanged. Gate: dtp tests/check_alert_router.py v1.6 A31 (fail-then-succeed, all-fail to the deadline, fatal at once, first-try silent, the backoff ladder unchanged), born red on dtp 54508cb. Control only: no OTV5 or trading code, no config knob, no unit change, no fleet update; dtp-alert-router.service must be restarted after the land to load it.
 
